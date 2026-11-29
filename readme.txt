@@ -65,7 +65,7 @@ Included in Dankon:
 Dankon Pro adds:
 
 * Round-up tip
-* Tip goals and progress bars
+* Tip goal progress bar
 * Tip recipients
 * Tip reports
 * Post-purchase tipping

@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Tipping - Checkout Tips and Donations for WooCommerce "
 "0.1.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dankon\n"
-"POT-Creation-Date: 2026-10-29T13:43:40+00:00\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tipping\n"
+"POT-Creation-Date: 2026-11-29T21:54:34+00:00\n"
 "PO-Revision-Date: 2026-06-15 00:00+0000\n"
 "Last-Translator: motylanogha <szatkowski.mariusz@gmail.com>\n"
 "Language-Team: Polish <pl@li.org>\n"
@@ -96,15 +96,16 @@ msgstr "jedna licencja, wszystkie funkcje PRO"
 msgid "What %s adds"
 msgstr "Co dodaje %s"
 
-#: src/Admin/Settings.php:72 src/Admin/Settings.php:73
+#: src/Admin/Settings.php:61 src/Admin/Settings.php:84
+#: src/Admin/Settings.php:85
 msgid "Dankon Tips"
 msgstr "Napiwki Dankon"
 
-#: src/Admin/Settings.php:122
+#: src/Admin/Settings.php:134
 msgid "Let customers add a tip or donation at checkout"
 msgstr "Pozwól klientom dodać napiwek lub darowiznę przy składaniu zamówienia"
 
-#: src/Admin/Settings.php:124
+#: src/Admin/Settings.php:136
 msgid ""
 "A friendly, optional tip control on the checkout. Pick preset amounts, fixed "
 "or a percentage of the order, and the tip is added to the order totals as a "
@@ -115,30 +116,30 @@ msgstr ""
 "napiwek zostanie dodany do podsumowania zamówienia jako opłata. Wartość "
 "aktualizuje się na bieżąco podczas wyboru przez klienta."
 
-#: src/Admin/Settings.php:133
+#: src/Admin/Settings.php:145
 msgid "General"
 msgstr "Ogólne"
 
-#: src/Admin/Settings.php:137
+#: src/Admin/Settings.php:149
 msgid "Enable tipping"
 msgstr "Włącz napiwki"
 
-#: src/Admin/Settings.php:141
+#: src/Admin/Settings.php:153
 msgid "Show the tip control on the checkout."
 msgstr "Wyświetlaj element napiwku przy składaniu zamówienia."
 
-#: src/Admin/Settings.php:143
+#: src/Admin/Settings.php:155
 msgid ""
 "When off, the control never renders and no assets load on the storefront."
 msgstr ""
 "Po wyłączeniu element nigdy się nie wyświetla i żadne zasoby nie są ładowane "
 "w sklepie."
 
-#: src/Admin/Settings.php:148
+#: src/Admin/Settings.php:160
 msgid "Label"
 msgstr "Etykieta"
 
-#: src/Admin/Settings.php:152
+#: src/Admin/Settings.php:164
 msgid ""
 "The heading shown above the tip buttons, e.g. “Add a tip” or “Support our "
 "shelter”. Leave empty to use the translated default shown in the field."
@@ -147,11 +148,11 @@ msgstr ""
 "\"Wesprzyj nasze schronisko\". Pozostaw puste, aby użyć przetłumaczonej "
 "wartości domyślnej pokazanej w polu."
 
-#: src/Admin/Settings.php:157
+#: src/Admin/Settings.php:169
 msgid "Description"
 msgstr "Opis"
 
-#: src/Admin/Settings.php:161
+#: src/Admin/Settings.php:173
 msgid ""
 "Optional supporting text shown under the label. Tipping is always optional "
 "for the customer. Leave empty to use the translated default shown in the "
@@ -161,11 +162,11 @@ msgstr ""
 "klienta zawsze dobrowolny. Pozostaw puste, aby użyć przetłumaczonej wartości "
 "domyślnej pokazanej w polu."
 
-#: src/Admin/Settings.php:165
+#: src/Admin/Settings.php:177
 msgid "Show the description"
 msgstr "Pokaż opis"
 
-#: src/Admin/Settings.php:168
+#: src/Admin/Settings.php:180
 msgid ""
 "Untick to show the label on its own. Clearing the text box no longer hides "
 "it, because an empty box now means \"use the default wording\"."
@@ -173,23 +174,23 @@ msgstr ""
 "Odznacz, aby pokazać samą etykietę. Wyczyszczenie pola tekstowego już jej "
 "nie ukrywa, ponieważ puste pole oznacza teraz \"użyj domyślnej treści\"."
 
-#: src/Admin/Settings.php:176
+#: src/Admin/Settings.php:188
 msgid "Presets"
 msgstr "Wartości predefiniowane"
 
-#: src/Admin/Settings.php:181
+#: src/Admin/Settings.php:193
 msgid "Preset type"
 msgstr "Typ wartości predefiniowanej"
 
-#: src/Admin/Settings.php:185
+#: src/Admin/Settings.php:197
 msgid "Percentage of cart"
 msgstr "Procent wartości koszyka"
 
-#: src/Admin/Settings.php:186
+#: src/Admin/Settings.php:198
 msgid "Fixed amount"
 msgstr "Kwota stała"
 
-#: src/Admin/Settings.php:188
+#: src/Admin/Settings.php:200
 msgid ""
 "Percentage presets scale with the cart: a 5 preset adds 5% of the subtotal, "
 "so a larger order means a larger tip. Fixed presets stay the same flat "
@@ -200,11 +201,11 @@ msgstr ""
 "Stałe wartości predefiniowane pozostają tą samą kwotą w walucie Twojego "
 "sklepu, niezależnie od wartości koszyka."
 
-#: src/Admin/Settings.php:193
+#: src/Admin/Settings.php:205
 msgid "Preset values"
 msgstr "Wartości predefiniowane"
 
-#: src/Admin/Settings.php:197
+#: src/Admin/Settings.php:209
 msgid ""
 "Comma-separated values, decimals allowed to two places. For percentages use "
 "numbers like 5, 7.5, 10; for fixed amounts use currency values (2, 5, 10). "
@@ -217,37 +218,49 @@ msgstr ""
 "Pozostaw puste, a element sterujący pozostanie ukryty, dopóki nie dodasz "
 "przynajmniej jednej."
 
-#: src/Admin/Settings.php:206
+#: src/Admin/Settings.php:218
 msgid "Ecosystem integrations"
 msgstr ""
 
-#: src/Admin/Settings.php:210
+#: src/Admin/Settings.php:222
 msgid "Krompago (Checkout Fees)"
 msgstr ""
 
-#: src/Admin/Settings.php:214
+#: src/Admin/Settings.php:226
 msgid ""
 "Krompago is active. Its fees and the tip are added as separate cart fees, "
 "and its percentage fees are worked out on the cart subtotal, not on the tip."
 msgstr ""
 
 #. translators: %s: partner plugin name, linked to its search on the Add Plugins screen.
-#: src/Admin/Settings.php:221
+#: src/Admin/Settings.php:233
 #, php-format
 msgid ""
 "Install %s to add fixed or percentage checkout fees next to customer tips."
 msgstr ""
 
-#: src/Admin/Settings.php:269
+#: src/Admin/Settings.php:281
 msgid "Preview of the tip buttons"
 msgstr "Podgląd przycisków napiwków"
 
 #. translators: %s: a percentage, e.g. 5 or 7.5.
 #. translators: %s: a percentage, e.g. 10 or 7.5.
-#: src/Admin/Settings.php:275 src/Frontend/TipControl.php:115
+#: src/Admin/Settings.php:287 src/Frontend/TipControl.php:119
 #, php-format
 msgid "%s%%"
 msgstr "%s%%"
+
+#. translators: 1: the chosen tip, for example "5%" or "2,00 EUR", 2: the new order total.
+#: src/Frontend/TipControl.php:69
+#, php-format
+msgid "Tip: %1$s. Order total: %2$s"
+msgstr ""
+
+#. translators: %s: the new order total.
+#: src/Frontend/TipControl.php:71
+#, php-format
+msgid "No tip. Order total: %s"
+msgstr ""
 
 #: src/Service/Texts.php:34
 msgid "Add a tip"
