@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.1.12
+Stable tag: 1.1.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,7 +65,7 @@ Included in Dankon:
 Dankon Pro adds:
 
 * Round-up tip
-* Tip goals and progress bars
+* Tip goal progress bar
 * Tip recipients
 * Tip reports
 * Post-purchase tipping
@@ -129,6 +129,9 @@ The customer's tip choice is posted to WordPress's own `admin-ajax.php` on the s
 Dankon is fully translatable and ships the `dankon.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
 == Changelog ==
+
+= 1.1.13 =
+* Fix: screen readers now hear the chosen tip and the new order total after a tip change; the status line sat inside the checkout block that WooCommerce replaces on refresh. PRO notice card renamed to "Tip goal progress bar" (one goal). Removed an unused field from the PRO notice config that still carried old release wording.
 
 = 1.1.12 =
 * PRO notice on the settings screen: cards corrected to what the PRO plugin does, and plainer wording.

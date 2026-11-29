@@ -67,5 +67,6 @@ use Tipping\Frontend\TipControl;
         <?php endforeach; ?>
     </div>
 
-    <p class="tipping__status" aria-live="polite"></p>
+    <?php // Visible echo of the last change; the checkout refresh replaces this block, so tipping.js announces through its own persistent status region. ?>
+    <p class="tipping__status"></p>
 </div>
