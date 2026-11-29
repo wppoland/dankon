@@ -48,21 +48,71 @@
 		} );
 	}
 
-	function status( root, message ) {
-		var el = root.querySelector( '.tipping__status' );
-		if ( el ) {
-			el.textContent = message || '';
+	// The tip control sits inside the payment fragment that WooCommerce
+	// replaces on every checkout refresh, so a live region inside it is
+	// swapped out before it can speak. One region on <body> survives.
+	function announcer() {
+		var el = document.getElementById( 'tipping-announcer' );
+		if ( ! el ) {
+			el = document.createElement( 'p' );
+			el.id = 'tipping-announcer';
+			el.className = 'tipping__announcer';
+			el.setAttribute( 'role', 'status' );
+			el.setAttribute( 'aria-live', 'polite' );
+			document.body.appendChild( el );
 		}
+		return el;
+	}
+
+	// Label of the chosen tip, or '' for "No tip"; announced after the refresh.
+	var pending = null;
+
+	function orderTotal() {
+		var el = document.querySelector( '.woocommerce-checkout-review-order-table .order-total .woocommerce-Price-amount' );
+		return el ? el.textContent.trim() : '';
+	}
+
+	function announce() {
+		if ( null === pending ) {
+			return;
+		}
+		var total = orderTotal();
+		var message = pending
+			? data.announceTip.replace( '%1$s', pending ).replace( '%2$s', total )
+			: data.announceNone.replace( '%s', total );
+		pending = null;
+
+		document.querySelectorAll( '.tipping__status' ).forEach( function ( el ) {
+			el.textContent = message;
+		} );
+		// Clear first, so choosing the same tip twice is still announced.
+		var region = announcer();
+		region.textContent = '';
+		window.setTimeout( function () {
+			region.textContent = message;
+		}, 100 );
+	}
+
+	function chosenLabel( root ) {
+		var active = root.querySelector( '.tipping__option.is-active' );
+		if ( ! active || active.getAttribute( 'data-tipping-mode' ) !== 'preset' ) {
+			return '';
+		}
+		return active.textContent.trim();
 	}
 
 	function send( root, params ) {
 		root.classList.add( 'is-busy' );
 		post( params )
-			.then( function () {
+			.then( function ( response ) {
+				if ( ! response.ok ) {
+					throw new Error( String( response.status ) );
+				}
+				pending = chosenLabel( root );
 				refreshTotals();
 			} )
 			.catch( function () {
-				status( root, '' );
+				pending = null;
 			} )
 			.finally( function () {
 				root.classList.remove( 'is-busy' );
@@ -138,6 +188,9 @@
 
 	// Re-bind after WooCommerce re-renders the checkout review block.
 	if ( window.jQuery ) {
-		window.jQuery( document.body ).on( 'updated_checkout', boot );
+		window.jQuery( document.body ).on( 'updated_checkout', function () {
+			boot();
+			announce();
+		} );
 	}
 }() );

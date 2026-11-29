@@ -15,18 +15,14 @@ return [
     'sellable'   => true,
     'price_from' => 29,
     'currency'   => 'EUR',
-    'lead'       => [
-        'en' => 'The 0.4.0 release ships round-up tipping, tip goal progress bar, tip recipients, tip reports and post-purchase tipping.',
-        'pl' => 'Wydanie 0.4.0 dostarcza zaokrąglenie w górę, cel zbiórki, wybór odbiorcy napiwku, raporty napiwków i napiwek po zakupie.',
-    ],
     'features'   => [
         [
             'en' => ['title' => 'Round-up tip', 'desc' => 'When the store turns rounding on, the tip a shopper picks is raised so the items subtotal plus the tip lands on the next whole amount, or on a multiple you set, such as 5. No tip stays zero.'],
             'pl' => ['title' => 'Zaokrąglenie w górę', 'desc' => 'Gdy włączysz zaokrąglanie, wybrany przez klienta napiwek rośnie tak, aby podsuma produktów razem z napiwkiem dała pełną kwotę albo ustawioną przez Ciebie wielokrotność, np. 5. Przy wyborze "No tip" napiwek wynosi zero.'],
         ],
         [
-            'en' => ['title' => 'Tip goals and progress bars', 'desc' => 'Show a fundraising goal with a progress bar so shoppers can see how close a campaign is to its target.'],
-            'pl' => ['title' => 'Cele zbiórki i paski postępu', 'desc' => 'Pokaż cel zbiórki z paskiem postępu, aby klient widział, jak blisko celu jest kampania.'],
+            'en' => ['title' => 'Tip goal progress bar', 'desc' => 'Show a fundraising goal with a progress bar so shoppers can see how close a campaign is to its target.'],
+            'pl' => ['title' => 'Cel zbiórki z paskiem postępu', 'desc' => 'Pokaż cel zbiórki z paskiem postępu, aby klient widział, jak blisko celu jest kampania.'],
         ],
         [
             'en' => ['title' => 'Tip recipients', 'desc' => 'The shopper picks one cause or recipient for their tip from a dropdown, and reports show the tip total per recipient.'],

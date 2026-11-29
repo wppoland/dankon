@@ -65,6 +65,10 @@ final class TipControl implements HasHooks
         wp_localize_script('tipping', 'TippingData', [
             'ajaxUrl' => admin_url('admin-ajax.php'),
             'nonce'   => wp_create_nonce('tipping_set'),
+            /* translators: 1: the chosen tip, for example "5%" or "2,00 EUR", 2: the new order total. */
+            'announceTip'  => __('Tip: %1$s. Order total: %2$s', 'dankon'),
+            /* translators: %s: the new order total. */
+            'announceNone' => __('No tip. Order total: %s', 'dankon'),
         ]);
     }
 
