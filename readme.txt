@@ -1,6 +1,6 @@
 === Dankon - Tips and Gratuity for WooCommerce ===
 Contributors: motylanogha
-Tags: woocommerce, tips, donations, checkout, gratuity
+Tags: tips, tip, tipping, donations, gratuity
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
