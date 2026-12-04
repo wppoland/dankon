@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.1.13
+Stable tag: 1.1.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -130,11 +130,14 @@ Dankon is fully translatable and ships the `dankon.pot` template. Translations a
 
 == Privacy ==
 
-Dankon stores its settings in your WordPress database, keeps a shopper's tip choice in the WooCommerce session until checkout and records the tip on the order, sets no cookies of its own and sends nothing off-site.
+Dankon stores its settings in your WordPress database, keeps a shopper's tip choice in the WooCommerce session until checkout and records the tip on the order, sets no cookies of its own and sends nothing off-site. Deleting the plugin removes its options and the PRO notice dismissal user meta. The tip itself is part of the order, so the tip fee line and the `_tipping_amount`, `_tipping_preset` and `_tipping_recipient` order meta stay on your orders.
 
 Full details: [plogins.com/dankon/privacy/](https://plogins.com/dankon/privacy/)
 
 == Changelog ==
+
+= 1.1.14 =
+* Fixed: the readme and privacy notes now say that the tip amount, preset and recipient stay on orders after the plugin is deleted.
 
 = 1.1.13 =
 * Fix: screen readers now hear the chosen tip and the new order total after a tip change; the status line sat inside the checkout block that WooCommerce replaces on refresh. PRO notice card renamed to "Tip goal progress bar" (one goal). Removed an unused field from the PRO notice config that still carried old release wording.
