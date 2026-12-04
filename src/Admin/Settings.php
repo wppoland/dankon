@@ -48,6 +48,7 @@ final class Settings implements HasHooks
         add_action('admin_menu', [$this, 'addMenuPage']);
         add_filter('plugin_action_links_' . plugin_basename(\Tipping\PLUGIN_FILE), [$this, 'actionLinks']);
         add_action('admin_init', [$this, 'registerSettings']);
+        add_action('admin_init', [$this, 'addPrivacyPolicyContent']);
         add_action('admin_enqueue_scripts', [$this, 'enqueueAssets']);
         $this->proUpsell()->registerHooks();
     }
@@ -361,5 +362,24 @@ final class Settings implements HasHooks
     public function formatNumber(float $value): string
     {
         return Options::formatNumber($value);
+    }
+
+    /**
+     * Adds a pointer to the plugin's privacy notice to the Privacy Policy guide.
+     */
+    public function addPrivacyPolicyContent(): void
+    {
+        if (! function_exists('wp_add_privacy_policy_content')) {
+            return;
+        }
+
+        wp_add_privacy_policy_content(
+            'Dankon - Tips and Gratuity for WooCommerce',
+            wp_kses_post(wpautop(sprintf(
+                /* translators: %s: link to the privacy notice */
+                __('What this plugin stores and sends is described at %s.', 'dankon'),
+                '<a href="https://plogins.com/dankon/privacy/">plogins.com/dankon/privacy/</a>',
+            ))),
+        );
     }
 }
