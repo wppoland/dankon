@@ -128,6 +128,12 @@ The customer's tip choice is posted to WordPress's own `admin-ajax.php` on the s
 
 Dankon is fully translatable and ships the `dankon.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
+== Privacy ==
+
+Dankon stores its settings in your WordPress database, keeps a shopper's tip choice in the WooCommerce session until checkout and records the tip on the order, sets no cookies of its own and sends nothing off-site.
+
+Full details: [plogins.com/dankon/privacy/](https://plogins.com/dankon/privacy/)
+
 == Changelog ==
 
 = 1.1.13 =

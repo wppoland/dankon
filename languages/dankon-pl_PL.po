@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Tipping - Checkout Tips and Donations for WooCommerce "
 "0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tipping\n"
-"POT-Creation-Date: 2026-11-29T21:54:34+00:00\n"
+"POT-Creation-Date: 2026-12-04T13:50:37+00:00\n"
 "PO-Revision-Date: 2026-06-15 00:00+0000\n"
 "Last-Translator: motylanogha <szatkowski.mariusz@gmail.com>\n"
 "Language-Team: Polish <pl@li.org>\n"
@@ -274,6 +274,12 @@ msgstr ""
 #: templates/tip-control.php:51
 msgid "No tip"
 msgstr "Bez napiwku"
+
+#. translators: %s: link to the privacy notice
+#: src/Admin/Settings.php:380
+#, php-format
+msgid "What this plugin stores and sends is described at %s."
+msgstr ""
 
 #~ msgid "Wkrótce"
 #~ msgstr "Wkrótce"
