@@ -50,6 +50,8 @@ it, report a bug or suggest a preset workflow we have missed.
 * Ships with a POT file for translation and removes its option on uninstall.
 * Declares HPOS compatibility. The control renders on the classic (shortcode) checkout.
 
+Reporting a security issue: email security@wppoland.com, and under our [coordinated disclosure policy](https://plogins.com/security/) we acknowledge reports within 72 hours, assess within 5 working days, and aim to patch or withdraw a confirmed critical issue within 7 days. Security updates are provided for 5 years from the release of each major version.
+
 == Dankon Pro ==
 
 Dankon Pro is a separate paid plugin that extends Dankon.
